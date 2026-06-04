@@ -149,11 +149,3 @@ class LOGGER():
 
         self.save_log_(robot_log_file, self.log_data, general_fields+fields_robot)
         self.save_log_(assembly_log_file, self.agent_time, general_fields+fields_assembly)
-
-        # FileUtils.save_log_robot(robot_log_file, self.log_data, fields_robot)
-        # FileUtils.save_log_assembly(assembly_log_file, 
-        #                             [self.scene_agent_time, self.task_agent_time, self.checker_agent_time, self.recognition_agent_time, self.prediction_agent_time, self.human_time, self.robot_time, self.hrc_time], 
-        #                             fields_assembly)
-        # FileUtils.save_log_components(component_log_file, 
-        #                             [*list(dict_components_time.values())], 
-        #                             fields_components)

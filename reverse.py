@@ -53,14 +53,6 @@ def merge_dependency_chains(all_components: List[str],
     
     return merged
 
-# # Example
-# all_components = ['1','2','4','7']
-# dependencies   = [[], [], ['2'], ['2']]
-
-# print(get_reverse_chain(all_components, dependencies, '4'))  # -> ['1','2','4']
-
-# print(merge_dependency_chains(all_components, dependencies, ['7', '4']))  # -> ['2', '7', '4']
-
 
 def predict_next_component_candidates(all_components: List[str], 
                             dependencies: List[List[str]], 

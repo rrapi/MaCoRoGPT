@@ -222,19 +222,3 @@ class RobotController():
 if DEMO:
     from demo_classes import DEMO_RobotController
     RobotController = DEMO_RobotController
-
-# if __name__ == "__main__":
-
-#     UR5e = RobotController("172.16.0.2", 0, 1)
-#     UR5e.close_gripper()
-#     UR5e.open_gripper()
-
-#     curr_pose = UR5e.get_tcp_pose()
-#     print(f'Current pose: {curr_pose}')
-#     next_pose = curr_pose.copy()
-#     next_pose[2] = next_pose[2] - 0.1
-#     print(f'Next pose: {next_pose}')
-#     UR5e.send_pose(next_pose)
-
-#     curr_joints = UR5e.get_joint_positions()
-#     print(f'Current joints: {curr_joints}')

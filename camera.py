@@ -55,26 +55,15 @@ class RealSenseCamera:
         self.config.enable_device(self.device_id)  
         logger.info("device enabled!!")
        
-        # self.config.enable_stream(rs.stream.color, self.width, self.height, rs.format.rgb8, self.fps)
-        # self.config.enable_stream(rs.stream.depth, self.width, self.height, rs.format.z16, self.fps)
         self.config.enable_stream(rs.stream.color, self.width, self.height, rs.format.bgr8, self.fps)
         self.profile = self.pipeline.start(self.config)
 
         # Depth scale to convert depth values to meters
         depth_sensor = self.profile.get_device().first_depth_sensor()  
-        # depth_sensor.set_option(rs.option.emitter_enabled, 1)
-        # depth_sensor.set_option(rs.option.laser_power, 150)   # max 360 depending on model
-        # depth_sensor.set_option(rs.option.visual_preset, 3)  # High Accuracy
-        # depth_sensor.set_option(rs.option.visual_preset, 4)  # High Density
-        
-        # Set the exposure anytime during the operation
-        # depth_sensor.set_option(rs.option.exposure, 150000)
         depth_scale = depth_sensor.get_depth_scale()
-        # print("Depth Scale is: " , depth_scale)
 
         # Precompute threshold in depth units
         self.dist_units = self.dist_m / depth_scale       
-        # self.dist_units = int(self.dist_m / depth_scale)
 
 
         # Align depth to color
@@ -98,18 +87,10 @@ class RealSenseCamera:
 
         frames = self.pipeline.wait_for_frames()
 
-        #color_frame = frames.get_color_frame()
-        #depth_frame = frames.get_depth_frame()
-
         aligned_frames = self.align.process(frames)
 
         color_frame = aligned_frames.get_color_frame()
         color_image = np.asanyarray(color_frame.get_data())
-
-        # aligned_depth_frame = aligned_frames.get_depth_frame()
-        # depth_image = np.asarray(aligned_depth_frame.get_data(), dtype=np.float32)
-        # depth_image *= self.scale
-        # depth_image = np.expand_dims(depth_image, axis=2)
 
         return {
             'rgb': color_image,
@@ -153,17 +134,6 @@ class RealSenseCamera:
         depth_image_3d = np.dstack((depth_image,depth_image,depth_image)) #depth image is 1 channel, color is 3 channels
         bg_removed = np.where((depth_image_3d > self.dist_units) | (depth_image_3d <= 0), grey_color, color_image)
 
-
-        # # Mask: background = pixels with depth >= dist OR no depth (0)
-        # mask_bg = np.logical_or(depth_image >= self.dist_units,
-        #                         depth_image == 0)
-
-        # # Output = color image with background replaced
-        # result = color_image.copy()
-        # result[mask_bg] = self.bg_color
-
-        # return result, depth_image
-
         return bg_removed, depth_image
 
 
@@ -171,14 +141,3 @@ class RealSenseCamera:
 if DEMO:
     from demo_classes import DEMO_RealSenseCamera
     RealSenseCamera = DEMO_RealSenseCamera
-
-if __name__ == '__main__':
-    cam = RealSenseCamera(device_id='046122251438')
-    cam.connect()
-    i=0
-    while i<2:
-        images = cam.get_image_bundle()
-
-        rgb = images['rgb']
- 
-        i=i+1
