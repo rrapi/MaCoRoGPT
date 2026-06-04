@@ -38,10 +38,12 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
      ```
       git clone git@github.com:rrapi/MaCoRoGPT.git
       ```
-3. Clone the robot_container repository locally for Docker containerization (visit this GitHub <a href="[https://](https://github.com/rrapi/ailab/tree/ai4hrc)">repo</a>) as we did in our experiments (*):
+3. Clone the robot_container repository locally for Docker containerization (visit this GitHub <a href="[https://](git@github.com:rrapi/robot_container.git/tree/ai4hrc)">repo</a>) as we did in our experiments (*):
       ```
-      git clone git@github.com:rrapi/ailab.git
+      git clone -b ai4hrc --single-branch git@github.com:rrapi/robot_container.git
       ```
+	Follow the instructions to install Docker.
+
    (*) Reproduce this step only if you want to run the experiments in a Docker container, otherwise skip it.
 
 **ENVIRONMENT SETUP**
