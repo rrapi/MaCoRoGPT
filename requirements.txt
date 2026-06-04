@@ -1,7 +1,19 @@
-openai		==1.77.0
-opencv-python
-tiktoken
-numpy
-ur_rtde
-pandas
-pydantic
+openai==1.77.0
+opencv-python==4.11.0.86
+tiktoken==0.7.0
+importlib_metadata==8.5.0
+importlib_resources==6.4.5
+matplotlib==3.7.5
+matplotlib-inline==0.1.7
+typing_extensions==4.13.2
+pydantic==2.10.6
+pydantic_core==2.27.2
+pandas==2.0.3
+pyrealsense2==2.55.1.6486
+numpy==1.24.4
+annotated-types==0.7.0
+ur_rtde==1.6.1
+tinydb==4.8.2
+jsonschema==4.23.0
+jsonschema-specifications==2023.12.1
+fastjsonschema==2.21.2
