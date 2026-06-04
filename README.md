@@ -78,19 +78,20 @@ IMPORTANT: If the same assembly task is repeated, the output data are overwritte
 Below, are listed all the arguments and values that can be passed for the experiment execution.
 
 | Name | Flag | Dest | Type | Description | Choices | Default |
-| -------- | -------- | -------- | -------- | -------- | -------- | -------- |
-| Robot IP | --robot_ip | ip | str | IP address of the UR robot | N/A | N/A |
-| Top Camera ID | --top_camera_id | top_id | str | ID of top view camera | N/A | N/A |
-| Side Camera ID | --side_camera_id | side_id | str | ID of side view camera | N/A | N/A |
-| Robot Data | --output_robot | output_robot | str | Data output (.csv) file to write to robot data | N/A | robot_data.csv |
-| Assembly Data | --output_assembly | output_assembly | str | Data output (.csv) file to write to assembly data | N/A | assembly_data.csv |
-| Frequency | --frequency | frequency | float | The frequency in Hz at which the data is sampled | N/A | 125.0 |
-| Use Case | --use_case | use_case | str | Use-case or name of the experiment (corresponds to the experiment directory) | N/A | N/A |
-| Language | --language | language | str | Choose the interaction language | italian/english/french | english |
-| Valid State | --check_state | check_state | bool | In case you want to check if assembly step is valid (Validation agent enabled) | True/False | False |
-| Save Log | --save_log | save_log | bool | In case you want to save the robot log and assembly step data | True/False | False |
-| Simulation | --demo | demo | bool | All robot/vlm outputs are simulated | True/False | False |
-| Extract Features | --extract_features | extract_features | bool | Extract component and task features (Component and Task agents enabled) | True/False | False |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Robot IP** | `--robot_ip` | `ip` | str | IP address of the UR robot | N/A | N/A |
+| **Top Camera ID** | `--top_camera_id` | `top_id` | str | ID of top view camera | N/A | N/A |
+| **Side Camera ID** | `--side_camera_id` | `side_id` | str | ID of side view camera | N/A | N/A |
+| **Robot Data** | `--output_robot` | `output_robot` | str | Data output (.csv) file to write to robot data | N/A | `robot_data.csv` |
+| **Assembly Data** | `--output_assembly` | `output_assembly` | str | Data output (.csv) file to write to assembly data | N/A | `assembly_data.csv` |
+| **Frequency** | `--frequency` | `frequency` | float | The frequency in Hz at which the data is sampled | N/A | `125.0` |
+| **Use Case** | `--use_case` | `use_case` | str | Use-case or name of the experiment (corresponds to the experiment directory) | N/A | N/A |
+| **Language** | `--language` | `language` | str | Choose the interaction language | `italian`<br>`english`<br>`french` | `english` |
+| **Valid State** | `--check_state` | `check_state` | bool | In case you want to check if assembly step is valid (Validation agent enabled) | True/False | `False` |
+| **Save Log** | `--save_log` | `save_log` | bool | In case you want to save the robot log and assembly step data | True/False | `False` |
+| **Simulation** | `--demo` | `demo` | bool | All robot/vlm outputs are simulated | True/False | `False` |
+| **Extract Features** | `--extract_features` | `extract_features` | bool | Extract component and task features (Component and Task agents enabled) | True/False | `False` |
+
 
 1. Example of how to run the main program: 
       ```
@@ -102,7 +103,10 @@ Below, are listed all the arguments and values that can be passed for the experi
 	- Insert ID of the operator (e.g., 0001, operator1).
 	- Insert test name/number (e.g., test1, 1).
 4. Then, you will be asked to start the URP program from the teach pendant and the experiment begins.
-   
+
+If `--save_log` is enabled, the framework saves the robot log and assembly step data into the `data/<USE_CASE>/output/<ID_operator>/<test_name>` folder.
+
+In case of a new assembly task, it saves the components, task and prediction data related to the unseen assembly in the robot knowledge base (`data/robot_kb.json`).
 
 This is an overview of the directory structure:
 ```
@@ -140,7 +144,7 @@ This is an overview of the directory structure:
 ```
 
 # Issues and information
-For any question, information or reporting any issue for the usage of this framework, please free to contact us.
+For any question, information or reporting any issue for the usage of this framework, please feel free to contact us.
 
 # Bibliography
 If you have found this work useful, please cite it:
