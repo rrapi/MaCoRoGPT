@@ -59,6 +59,8 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
       ```
       ./run_gazebo11.bash <x11|vnc|nvidia>
       ```
+
+	  In our experiments we run the container in `vnc` mode and connected at `http://localhost:3000/` web browser to visualize the HRI GUI.
 4. Open another terminal window and attach to the container (*):
       ```
       docker exec -it simulator bash
