@@ -31,12 +31,17 @@ In this repository is reported the code necessary to run the system with all the
 The framework has been developed using Python 3.8.10. We run the experiments in a Docker container with Ubuntu 20.04 LTS.
 
 1. Go to your path/to/src folder: 
-	  >$ cd path/to/src/
+     ```
+     cd path/to/src/
+     ```
 2. Clone the MaCoRoGPT repository locally into your path/to/src folder:
-      >$ git clone git@github.com:rrapi/CoRoGPT.git
+     ```
+      git clone git@github.com:rrapi/MaCoRoGPT.git
+      ```
 3. Clone the robot_container repository locally for Docker containerization (visit this GitHub <a href="[https://](https://github.com/rrapi/ailab/tree/ai4hrc)">repo</a>) as we did in our experiments (*):
-      >$ git clone git@github.com:rrapi/ailab.git
-
+      ```
+      git clone git@github.com:rrapi/ailab.git
+      ```
    (*) Reproduce this step only if you want to run the experiments in a Docker container, otherwise skip it.
 
 **ENVIRONMENT SETUP**
@@ -44,7 +49,9 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
 (*) Reproduce the steps 1-5 only if you want to run the experiments in a Docker container, otherwise skip them.
 
 1. Go to docker folder (*): 
-	>$ cd path/to/src/robot_container/docker/
+	```
+	cd path/to/src/robot_container/docker/
+    ```
 2. In the corresponding docker-compose file (`dc_g11_<x11|vnc|nvidia>.yml`), modify properly the `path/to/MaCoRoGPT` in the `volumes` field (*).
 3. Start the container (*):
       ```
@@ -55,8 +62,8 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
       docker exec -it simulator bash
       ```
 5. Once inside the container, configure all devices and permissions (*):
-	>$ cd ~/src/CoRoGPT
       ```
+      cd ~/src/MaCoRoGPT
       ./setup.sh robot
       ```
       (password: robot)
@@ -101,7 +108,10 @@ Below, are listed all the arguments and values that can be passed for the experi
       ```
       python main.py --robot_ip=<ROBOT_IP> --use_case=<USE_CASE> --top_camera_id=<TOP_CAMERA_ID> --side_camera_id=<SIDE_CAMERA_ID> --save_log
       ```
-      >$ python main.py --robot_ip="172.xx.x.x" --use_case="pupgo racing car" --top_camera_id="109122072393" --side_camera_id="043322071223" --save_log
+      Example:
+      ```
+      python main.py --robot_ip="172.xx.x.x" --use_case="pupgo racing car" --top_camera_id="109122072393" --side_camera_id="043322071223" --save_log
+      ```
    	  
 3. At the beginning to each experiment you must insert some information:
 	- Insert ID of the operator (e.g., 0001, operator1).
