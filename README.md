@@ -1,0 +1,154 @@
+# MaCoRoGPT: A multi-agent framework for collaborative robotics assembly based on Vision-Language Models
+
+This repository contains all the code and instructions required to assist human in an assembly task using an VLM model (i.e., GPT-5.1) and an UR5e robotic arm from Universal Robot equipped with a OnRobot RG6 two-fingered gripper with two Realsense cameras fixed in the workspace.
+The work presents the **Multi-agent Collaborative Robotics GPT (MaCoRoGPT), a framework for collaborative robot assistance with Vision Language Models (VLMs)**. 
+The framework is composed by seven stages, including five VLM-based agents, i.e. **Component**, **Instruction**, **Recognition**, **Generation** and **Validation** agents. This system is able to assist operators (experienced and not, thanks to the generation of textual instructions) in assembly tasks
+without requiring any markers or previous training.
+
+<img src="flowchart.jpg" alt="architecture" width="800"/>
+
+1. *Component Agent* perceive the compoments through one-shot analysis of prompted image of the current product assembly. It extract component information, such as identification number, name, description, quantity and color, that are usefult for the next steps.
+2. *Instruction Agent*, thanks to the visual instructions prompted image, identify which of the all the components are necassary for the current assembly step, extract the component dependencies to perform the task and, if any, generate a possible valid sequence.
+3. *Recognition Agent* leverages two prompted images of the current assembly status (top and side view) to recognize the assembled components.
+4. Once choosen the next component to assemble, the *Generation Agent* leverages the visual instruction image to generate a textual instruction which is displayed to help the human operator.
+5. *Validation Agent* (if activated) leverages two prompted images of the current assembly status (top and side views) and the visual instruction image detect if the component has been assembled correctly.
+
+At each step is displayed the current assembly status and the assembly images are saved in `Assembly_sequence_images` output folder of the specific test, and at the end the recorded robot data (i.e., trajectory) are saved into `robot_data.csv`.
+
+The results of our work are presented and discussed in detail in our <a href="https://">paper</a>.
+
+In this repository is reported the code necessary to run the system with all the prompts and input images used. Furthermore, the pictures of each assembly step from both side and top views are saved in the `output` folder, enabling effective testing and evaluation of the framework. 
+
+
+**EXPERIMENTAL SETUP**
+1. Connect both RealSense cameras to PC USB ports.
+2. Connect robot LAN cable to PC ETHERNET port.
+3. Turn ON robot and then load URP program from the teach pendant to control the gripper.
+4. Select the UR5e network profile from host PC for PC-robot communication.
+
+**SOFTWARE SETUP**
+
+The framework has been developed using Python 3.8.10. We run the experiments in a Docker container with Ubuntu 20.04 LTS.
+
+1. Go to your path/to/src folder: 
+	  >$ cd path/to/src/
+2. Clone the MaCoRoGPT repository locally into your path/to/src folder:
+      >$ git clone git@github.com:rrapi/CoRoGPT.git
+3. Clone the ailab repository locally for Docker container (visit this GitHub <a href="[https://](https://github.com/rrapi/ailab/tree/ai4hrc)">repo</a>):
+      >$ git clone git@github.com:rrapi/ailab.git
+
+**DOCKER SETUP**
+1. Go to docker folder: 
+	>$ cd path/to/src/ailab/docker/
+2. In the corresponding docker-compose file (`dc_g11_<x11|vnc|nvidia>.yml`), modify properly the path/to/MaCoRoGPT in the `volumes` field.
+3. Start the container:
+      ```
+      ./run_gazebo11.bash <x11|vnc|nvidia>
+      ```
+4. Open another terminal window and attach to the container:
+      ```
+      docker exec -it simulator bash
+      ```
+6. Once inside the container, configure all devices and permissions:
+	>$ cd ~/src/CoRoGPT
+      ```
+      ./setup.sh robot
+      ```
+      (password: robot)
+
+    Note: all devices must be connected before this command.
+8. And install all required dependencies and libraries:
+      ```
+      ./installation.sh
+      ```
+      
+   Note: to make executable a script file run:
+      ```
+      chmod +x script.sh
+      ```
+9. Set the OPENAI key and the GPT model in the `constants.py` file.
+10. Two Intel Realsense D435i were used to take the photos of the mounting scenario; to manage the cameras use the RealSenseCamera module, entering the id of the cameras (you can find the id in the rear part of the camera) in the initialization of each camera object. Anyway, any RGB camera can be used to take pictures of the assembly scenario from two different viewpoints: from the side and from above.
+	  
+**EXPERIMENTAL TEST**
+
+To begin a new assembly task, different from the two use cases tested by us, inside the `data` folder, create a new folder with `<PRODUCT_DATA>` name corresponding to `--use_case` parameter with underscore (e.g., if `--use_case="lego 10941"` &#8594; 'lego_10941' must be the folder name) and a subdirectory named `input`. In this folder, be sure to provide all the data needed for the assembly task, such as component list image (same directory, named `components.<jpg|png>`), the workspace setup regarding the components positions in the scene (same directory, named `workspace_setup.py`), and visual instructions images (in another subdirectory named `visual_instructions`) including intermediate steps, corresponding results, and if needed, the final instruction (named `task_{i}.<jpg|png>`, `result_{i}.<jpg|png>`, and `final_instruction.<jpg|png>` dependong on task assembly steps). For a better and clear vision, have a look at the directory tree in the below example.
+
+IMPORTANT: If the same assembly task is repeated, the output data are overwritten, so make sure to don't insert the same operator ID or test name/number.
+
+Below, are listed all the arguments and values that can be passed for the experiment execution.
+
+| Name | Flag | Dest | Type | Description | Choices | Default |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| Robot IP | --robot_ip | ip | str | IP address of the UR robot | N/A | N/A |
+| Top Camera ID | --top_camera_id | top_id | str | ID of top view camera | N/A | N/A |
+| Side Camera ID | --side_camera_id | side_id | str | ID of side view camera | N/A | N/A |
+| Robot Data | --output_robot | output_robot | str | Data output (.csv) file to write to robot data | N/A | robot_data.csv |
+| Assembly Data | --output_assembly | output_assembly | str | Data output (.csv) file to write to assembly data | N/A | assembly_data.csv |
+| Frequency | --frequency | frequency | float | The frequency in Hz at which the data is sampled | N/A | 125.0 |
+| Use Case | --use_case | use_case | str | Use-case or name of the experiment (corresponds to the experiment directory) | N/A | N/A |
+| Language | --language | language | str | Choose the interaction language | italian/english/french | english |
+| Valid State | --check_state | check_state | bool | In case you want to check if assembly step is valid (Validation agent enabled) | True/False | False |
+| Save Log | --save_log | save_log | bool | In case you want to save the robot log and assembly step data | True/False | False |
+| Simulation | --demo | demo | bool | All robot/vlm outputs are simulated | True/False | False |
+| Extract Features | --extract_features | extract_features | bool | Extract component and task features (Component and Task agents enabled) | True/False | False |
+
+1. Example of how to run the main program: 
+      ```
+      python main.py --robot_ip=<ROBOT_IP> --use_case=<USE_CASE> --top_camera_id=<TOP_CAMERA_ID> --side_camera_id=<SIDE_CAMERA_ID> --save_log
+      ```
+      >$ python main.py --robot_ip="172.xx.x.x" --use_case="pupgo racing car" --top_camera_id="109122072393" --side_camera_id="043322071223" --save_log
+   	  
+3. At the beginning to each experiment you must insert some information:
+	- Insert ID of the operator (e.g., 0001, operator1).
+	- Insert test name/number (e.g., test1, 1).
+4. Then, you will be asked to start the URP program from the teach pendant and the experiment begins.
+   
+
+This is an overview of the directory structure:
+```
+├── data
+│   ├── lego_duplo_10941
+│   ├── pupgo_racing_car
+│   │   ├── input
+│   │   │   ├── components.jpg
+│   │   │   ├── workspace_setup.py
+│   │   │   └── visual_instructions
+│   │   │      ├── result_1.png
+│   │   │      └── task_1.jpg
+|   |   ├── output
+│   │   │   ├── test_1/1
+│   │   │       ├── Assembly_sequence_images
+│   │   │       ├── assembly_data.csv
+│   │   │       └── robot_data.csv
+│   │   └── robot_data.csv
+│   └── robot_kb.json
+├── LICENSE
+├── README.md
+├── agents.py
+├── camera.py
+├── constants.py
+├── demo_classes.py
+├── installation.sh
+├── logger.py
+├── main.py
+├── plotter.py
+├── requirements.txt
+├── reverse.py
+├── robot_controller.py
+├── setup.sh
+└── utils.py
+```
+
+# Issues and information
+For any question, information or reporting any issue for the usage of this framework, please free to contact us.
+
+# Bibliography
+If you have found this work useful, please cite it:
+```
+@misc{rrapi2025,
+      title={MaCoRoGPT: A multi-agent framework for collaborative robotics assembly based on Vision-Language Models}, 
+      author={F. Rrapi and B. Portelli and G. Serra and L. Scalera},
+      year={2026},
+}
+```
+

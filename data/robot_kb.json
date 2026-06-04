@@ -1,0 +1,51 @@
+{"_default": {
+    "1": {
+        "id": "05906b94a42fa2d3b5f584c6862f88531d7b4b76400fd70d8b46a97d09a24d87", 
+        "file_name": "/home/robot/src/CoRoGPT/data/pupgo_racing_car/input/components.png", 
+        "use_case": "pupgo_racing_car", 
+        "agent": "Scene", 
+        "data": "{\"ID\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"],\"name\":[\"Chassis\",\"Motor\",\"Body\",\"Wheels\",\"Intake\",\"Front bumper\",\"Roof\",\"Spoiler\",\"Lateral bumpers\"],\"description\":[\"Rectangular black plastic chassis base with molded underbody details, mounting points, and wheel wells; features structural ribs and cutouts along the length.\",\"Compact black motor housing block with detailed molded surface, including gears and vents, and several round yellow caps or accents on the top face.\",\"Car body shell with a black base and blue upper section, decorated with white racing stripes and graphics; smooth aerodynamic contours and window outlines.\",\"Round yellow plastic wheel with a central hub opening and circular spoke-like detailing around the rim; bright solid color and smooth finish.\",\"Silver-gray plastic intake piece with angular base plate and two cylindrical exhaust/intake tubes extending from one side; features molded mechanical details and bolt-like shapes.\",\"Blue plastic front bumper with wide curved profile, raised central grille-like section, and side wing extensions; smooth glossy finish and angular styling lines.\",\"Blue plastic roof piece with integrated side panels and aerodynamic contours; includes molded roof details and subtle graphic patterning on the surface.\",\"Blue plastic rear spoiler assembly with central mounting section and raised wing element; angular aerodynamic design with side fins and smooth glossy finish.\",\"Pair of long blue plastic lateral bumper pieces with straight elongated profile, shallow side contouring, and small ribbed detail near one end; smooth glossy finish.\"],\"quantity\":[1,1,1,4,1,1,1,1,2],\"color\":[\"black\",\"black and yellow\",\"black / blue\",\"yellow-green\",\"gray\",\"blue\",\"blue\",\"blue\",\"blue\"]}"
+    }, 
+    "2": {
+        "id": "9784d88d8125332a2c01cf7e350b754d8c3815781af8cc3b9f8802b51473424f", 
+        "file_name": "/home/robot/src/CoRoGPT/data/pupgo_racing_car/input/visual_instructions/task_1.jpg", 
+        "use_case": "pupgo_racing_car", 
+        "agent": "Task", 
+        "data": "{\"required_components\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"],\"dependencies\":[[],[\"1\"],[\"2\"],[\"1\"],[\"3\"],[\"3\"],[\"3\"],[\"3\"],[\"1\",\"3\"]],\"valid_sequence\":[\"1\",\"2\",\"4\",\"3\",\"5\",\"6\",\"7\",\"8\",\"9\"]}"
+    }, 
+    "3": {
+        "id": "516f8920d111143d35de5e99379d2a31ac2f9d79ebc26b37bf4cfa95f13f3e7d", 
+        "file_name": "/home/robot/src/CoRoGPT/data/lego_duplo_10941/input/components.png", 
+        "use_case": "lego_duplo_10941", 
+        "agent": "Scene", 
+        "data": "{\"ID\":[\"6330458\",\"6192849\",\"6330459\",\"4648231\",\"6056492\",\"6086771\",\"4648238\",\"6226661\",\"6056475\",\"6330455\",\"6335178\",\"6335170\",\"4610745\",\"6286272\",\"6330456\"],\"name\":[\"Blue gift box brick\",\"Yellow balloon on white stick\",\"Black train engine front\",\"Yellow 2x2 brick with star hole\",\"Lime 2x2 brick with number 3\",\"Yellow wheeled chassis\",\"Yellow and white dome brick\",\"White gift box brick\",\"Blue 2x2 brick with number 1\",\"Yellow 2x2 brick with number 4\",\"Red wheeled chassis\",\"Blue cupcake cup piece\",\"Red window frame\",\"Coral 2x2 brick with number 2\",\"Light aqua 2x2 brick with number 5\"],\"description\":[\"Light blue 2x3 Duplo brick printed as a wrapped gift box with ribbon and bow decoration on the sides, featuring small white icons and a flat top with six studs.\",\"Tall narrow cylindrical white Duplo element with a rounded yellow balloon-shaped top, resembling a balloon on a stick, smooth sides and no studs on top.\",\"Black Duplo train engine front piece with printed gauge details, a smokestack on top, and a coupling connection at the rear, shaped to attach to train bases.\",\"Yellow 2x2 Duplo brick with four studs on top and a central star-shaped hole through the middle, allowing attachment of accessories or poles.\",\"Lime green 2x2 Duplo brick with four studs on top and a large printed blue number 3 on one side, standard rectangular shape.\",\"Long yellow Duplo vehicle base with four red wheels and yellow wheel centers, multiple studs on top for building, and a tow or coupling point at one end.\",\"Rounded yellow Duplo dome element with a white top section, smooth curved surface and several studs on the flat underside for attachment.\",\"White rectangular Duplo brick printed as a gift box with pink dots, blue ribbon and bow, and a decorative front, with studs on top for building.\",\"Medium blue 2x2 Duplo brick with four studs on top and a large printed blue number 1 on one side, standard rectangular form.\",\"Bright yellow 2x2 Duplo brick with four studs on top and a large printed white number 4 on one side, standard rectangular form.\",\"Red Duplo vehicle base with four yellow wheels, studs on top for building, and a coupling or hook feature at one end.\",\"Blue fluted cupcake or muffin cup element with ridged sides, open top, and a circular base featuring studs and anti-studs for connection.\",\"Red angular Duplo window or corner frame piece with open sides forming window-like cutouts and connection points at the base.\",\"Coral or salmon-colored 2x2 Duplo brick with four studs on top and a large printed red number 2 on one side, standard rectangular form.\",\"Light aqua or mint 2x2 Duplo brick with four studs on top and a large printed blue number 5 on one side, standard rectangular form.\"],\"quantity\":[1,1,1,1,1,2,1,1,1,1,1,1,1,1,1],\"color\":[\"blue\",\"white\",\"black\",\"yellow\",\"green\",\"yellow\",\"yellow\",\"white\",\"blue\",\"yellow\",\"red\",\"blue\",\"red\",\"coral\",\"light aqua\"]}"
+    }, 
+    "4": {
+        "id": "d97f91dc2a129af472954cf69113aa9f792ee3f864c3eefa857f1d5a6127135f", 
+        "file_name": "/home/robot/src/CoRoGPT/data/lego_duplo_10941/input/visual_instructions/task_1.png", 
+        "use_case": "lego_duplo_10941", 
+        "agent": "Task", 
+        "data": "{\"required_components\":[\"6086771\",\"6330459\",\"4610745\"],\"dependencies\":[[],[\"6086771\"],[\"6086771\"]],\"valid_sequence\":[\"6086771\",\"6330459\",\"4610745\"]}"
+    }, 
+    "5": {
+        "id": "9ea27602b1df352b77ea1d340a5d6c9ffa946540cb47266ede9199ace8573193", 
+        "file_name": "/home/robot/src/CoRoGPT/data/lego_duplo_10941/input/visual_instructions/task_2.png", 
+        "use_case": "lego_duplo_10941", 
+        "agent": "Task", 
+        "data": "{\"required_components\":[\"6335178\",\"6335170\",\"4648231\",\"4648238\",\"6192849\"],\"dependencies\":[[],[\"6335178\"],[\"6335170\"],[\"4648231\"],[\"4648238\"]],\"valid_sequence\":[\"6335178\",\"6335170\",\"4648231\",\"4648238\",\"6192849\"]}"
+    }, 
+    "6": {
+        "id": "26e072ebebc7bbbc477fa5305d7721736899d35f8a2e623d29b5458af3400838", 
+        "file_name": "/home/robot/src/CoRoGPT/data/lego_duplo_10941/input/visual_instructions/task_3.png", 
+        "use_case": "lego_duplo_10941", 
+        "agent": "Task", 
+        "data": "{\"required_components\":[\"6086771\",\"6056475\",\"6286272\",\"6056492\",\"6330455\",\"6330456\",\"6226661\"],\"dependencies\":[[],[\"6086771\"],[\"6086771\"],[\"6086771\"],[\"6056475\",\"6286272\",\"6056492\"],[\"6056475\",\"6286272\",\"6056492\"],[\"6330455\",\"6330456\"]],\"valid_sequence\":[\"6086771\",\"6056475\",\"6286272\",\"6056492\",\"6330455\",\"6330456\",\"6226661\"]}"
+    }, 
+    "7": {
+        "id": "8af954195ddf757701763351e7cf4d1e003af5fb395bd8ba49aa809ca18c5194", 
+        "file_name": "/home/robot/src/CoRoGPT/data/lego_duplo_10941/input/visual_instructions/final_instruction.jpg", 
+        "use_case": "lego_duplo_10941", 
+        "agent": "Prediction", 
+        "data": "1. Place the red wagon with the cupcake and candle directly behind the black and yellow engine so their coupling points align.\n\n2. Connect the red wagon with the cupcake and candle to the black and yellow engine.\n\n3. Place the yellow wagon with the colored numbered blocks and white decorated block directly behind the red wagon so their coupling points align.\n\n4. Connect the yellow wagon with the colored numbered blocks and white decorated block to the red wagon."
+    }
+}}
