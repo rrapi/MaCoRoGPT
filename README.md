@@ -15,7 +15,7 @@ without requiring any markers or previous training.
 
 At each step is displayed the current assembly status and the assembly images are saved in `Assembly_sequence_images` output folder of the specific test, and at the end the recorded robot data (i.e., trajectory) are saved into `robot_data.csv`.
 
-The results of our work are presented and discussed in detail in our <a href="https://">paper</a>.
+The results of our work are presented and discussed in detail in our <a href=".">paper</a>.
 
 In this repository is reported the code necessary to run the system with all the prompts and input images used. Furthermore, the pictures of each assembly step from both side and top views are saved in the `output` folder, enabling effective testing and evaluation of the framework. 
 
@@ -38,7 +38,7 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
      ```
       git clone git@github.com:rrapi/MaCoRoGPT.git
       ```
-3. Clone the robot_container repository locally for Docker containerization (visit this GitHub <a href="[https://](git@github.com:rrapi/robot_container.git/tree/ai4hrc)">repo</a>) as we did in our experiments (*):
+3. Clone the robot_container repository locally for Docker containerization (visit this GitHub <a href="https://github.com/rrapi/robot_container/tree/ai4hrc">repo</a>) as we did in our experiments (*):
       ```
       git clone -b ai4hrc --single-branch git@github.com:rrapi/robot_container.git
       ```
