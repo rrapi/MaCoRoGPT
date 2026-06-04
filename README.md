@@ -34,22 +34,27 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
 	  >$ cd path/to/src/
 2. Clone the MaCoRoGPT repository locally into your path/to/src folder:
       >$ git clone git@github.com:rrapi/CoRoGPT.git
-3. Clone the ailab repository locally for Docker container (visit this GitHub <a href="[https://](https://github.com/rrapi/ailab/tree/ai4hrc)">repo</a>):
+3. Clone the robot_container repository locally for Docker containerization (visit this GitHub <a href="[https://](https://github.com/rrapi/ailab/tree/ai4hrc)">repo</a>) as we did in our experiments (*):
       >$ git clone git@github.com:rrapi/ailab.git
 
-**DOCKER SETUP**
-1. Go to docker folder: 
-	>$ cd path/to/src/ailab/docker/
-2. In the corresponding docker-compose file (`dc_g11_<x11|vnc|nvidia>.yml`), modify properly the path/to/MaCoRoGPT in the `volumes` field.
-3. Start the container:
+   (*) Reproduce this step only if you want to run the experiments in a Docker container, otherwise skip it.
+
+**ENVIRONMENT SETUP**
+
+(*) Reproduce the steps 1-5 only if you want to run the experiments in a Docker container, otherwise skip them.
+
+1. Go to docker folder (*): 
+	>$ cd path/to/src/robot_container/docker/
+2. In the corresponding docker-compose file (`dc_g11_<x11|vnc|nvidia>.yml`), modify properly the `path/to/MaCoRoGPT` in the `volumes` field (*).
+3. Start the container (*):
       ```
       ./run_gazebo11.bash <x11|vnc|nvidia>
       ```
-4. Open another terminal window and attach to the container:
+4. Open another terminal window and attach to the container (*):
       ```
       docker exec -it simulator bash
       ```
-6. Once inside the container, configure all devices and permissions:
+5. Once inside the container, configure all devices and permissions (*):
 	>$ cd ~/src/CoRoGPT
       ```
       ./setup.sh robot
@@ -57,7 +62,7 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
       (password: robot)
 
     Note: all devices must be connected before this command.
-8. And install all required dependencies and libraries:
+6. And install all required dependencies and libraries:
       ```
       ./installation.sh
       ```
@@ -66,12 +71,12 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
       ```
       chmod +x script.sh
       ```
-9. Set the OPENAI key and the GPT model in the `constants.py` file.
-10. Two Intel Realsense D435i were used to take the photos of the mounting scenario; to manage the cameras use the RealSenseCamera module, entering the id of the cameras (you can find the id in the rear part of the camera) in the initialization of each camera object. Anyway, any RGB camera can be used to take pictures of the assembly scenario from two different viewpoints: from the side and from above.
+7. Set the OPENAI key and the GPT model in the `constants.py` file.
+8. Two Intel Realsense D435i were used to take the photos of the mounting scenario; set the id of the cameras (you can find the id in the rear part of the camera) for the initialization of each camera object with the appropriate parse flag. Anyway, any RGB camera can be used to take pictures of the assembly scenario from two different viewpoints: from the side and from above.
 	  
 **EXPERIMENTAL TEST**
 
-To begin a new assembly task, different from the two use cases tested by us, inside the `data` folder, create a new folder with `<PRODUCT_DATA>` name corresponding to `--use_case` parameter with underscore (e.g., if `--use_case="lego 10941"` &#8594; 'lego_10941' must be the folder name) and a subdirectory named `input`. In this folder, be sure to provide all the data needed for the assembly task, such as component list image (same directory, named `components.<jpg|png>`), the workspace setup regarding the components positions in the scene (same directory, named `workspace_setup.py`), and visual instructions images (in another subdirectory named `visual_instructions`) including intermediate steps, corresponding results, and if needed, the final instruction (named `task_{i}.<jpg|png>`, `result_{i}.<jpg|png>`, and `final_instruction.<jpg|png>` dependong on task assembly steps). For a better and clear vision, have a look at the directory tree in the below example.
+To begin a new assembly task, different from the two use cases tested by us, inside the `data` folder, create a new folder with `<USE_CASE>` name corresponding to `--use_case` parameter string value with underscore between words (e.g., if `--use_case="lego 10941"` &#8594; 'lego_10941' must be the folder name) and a subdirectory named `input`. In `<USE_CASE>/input` folder, be sure to provide all the data needed for the assembly task, such as component list image (named `components.<jpg|png>`), the workspace setup regarding the component positions in the scene (named `workspace_setup.py`), and visual instructions images (in another subdirectory named `visual_instructions`) including intermediate steps, corresponding results, and if needed, the final instruction (named `task_{i}.<jpg|png>`, `result_{i}.<jpg|png>`, and `final_instruction.<jpg|png>` dependong on task assembly steps). For a better and clear vision, have a look at the directory tree in the below example.
 
 IMPORTANT: If the same assembly task is repeated, the output data are overwritten, so make sure to don't insert the same operator ID or test name/number.
 
@@ -91,7 +96,6 @@ Below, are listed all the arguments and values that can be passed for the experi
 | **Save Log** | `--save_log` | `save_log` | bool | In case you want to save the robot log and assembly step data | True/False | `False` |
 | **Simulation** | `--demo` | `demo` | bool | All robot/vlm outputs are simulated | True/False | `False` |
 | **Extract Features** | `--extract_features` | `extract_features` | bool | Extract component and task features (Component and Task agents enabled) | True/False | `False` |
-
 
 1. Example of how to run the main program: 
       ```
