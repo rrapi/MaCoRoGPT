@@ -69,13 +69,6 @@ class RealSenseCamera:
         # Align depth to color
         align_to = rs.stream.color
         self.align = rs.align(align_to)
-
-        # # Determine intrinsics
-        # rgb_profile = self.profile.get_stream(rs.stream.color)
-        # self.intrinsics = rgb_profile.as_video_stream_profile().get_intrinsics()
-
-        # # Determine depth scale
-        # self.scale = self.profile.get_device().first_depth_sensor().get_depth_scale()
         
         for i in range(50):
             frames = self.pipeline.wait_for_frames()

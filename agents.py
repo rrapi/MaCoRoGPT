@@ -38,6 +38,12 @@ class PredictionFormat(BaseModel):
 class InstructionFormat(BaseModel):
    instruction: str
 
+class UnifiedFormat(BaseModel):
+   recognized_components: List[str]
+   assembled_components: List[str]
+   next_component: str
+   instruction: str
+
 
 #################################################
 
@@ -173,7 +179,7 @@ class SceneAgent():
                 "content": [
                     {
                         "type": "text", 
-                        "text": user_prompt  
+                        "text": user_prompt
                     },
                     {
                         "type": "image_url",
@@ -407,7 +413,7 @@ class TaskAgent():
                 # --- System role ---
                 {
                     "role": "system",
-                    "content": system_prompt 
+                    "content": system_prompt
                 },
                 # --- Task instruction + image ---
                 {
@@ -415,7 +421,7 @@ class TaskAgent():
                     "content": [
                         {
                             "type": "text", 
-                            "text": user_prompt 
+                            "text": user_prompt
                         },
                         {
                             "type": "image_url",
@@ -835,7 +841,6 @@ class PredictionAgent():
         self.set_status(parsed_output.instruction, parsed_output)
     
     def generateNextInstruction(self, llm_client, llm_model, language, visual_instruction_img, task:TaskAgent, product:SceneAgent):
-        
         try:
             idx = task.current_status.required_components.index(self.next_component)
             target_deps_ids = task.current_status.dependencies[idx]
@@ -866,7 +871,6 @@ class PredictionAgent():
             *** OUTPUT FORMAT ***
             Return ONLY the InstructionFormat JSON.
         """
-   
         user_prompt = f"""
             *** INPUTS ***
             1. Assembled components with ID and corresponding name:
@@ -998,6 +1002,168 @@ class PredictionAgent():
         )
         answer_final = response_final.__dict__['choices'][0].__dict__['message'].__dict__['content']
         return answer_final
+    
+class UnifiedAgent():
+    def __init__(self, current_status:UnifiedFormat=None):
+        self.current_status = current_status
+        self.answer = None
+
+    def set_status(self, answer, new_status:UnifiedFormat):
+        self.current_status = new_status
+        self.answer = answer
+
+    def reset_status(self):
+        self.current_status = None
+        self.answer = None
+
+    def __str__(self):
+        res = f"\n[-STATE-] Recognized components: {self.current_status.recognized_components}\n" \
+            + f"[-STATE-] Assembled components: {self.current_status.assembled_components}\n" \
+            + f"[-STATE-] Next component: {self.current_status.next_component}\n" \
+            + f"[-STATE-] Instruction: {self.current_status.instruction}\n"    
+        return res
+    
+    def getRecognizedComponentsDescription(self, product:SceneAgent):
+        if self.current_status is None:
+            return None
+        else:
+            res = {}
+            for id in self.current_status.recognized_components:
+                assert id not in res
+                index_id = product.get_ID_index(id)
+                res[id] = product.info.description[index_id]
+                
+            return res
+        
+    def getAssembledComponentsName(self, product:SceneAgent):
+        if self.current_status is None:
+            return None
+        else:
+            res = {}
+            for id in self.current_status.assembled_components:
+                assert id not in res
+                index_id = product.get_ID_index(id)
+                res[id] = product.info.name[index_id]
+                
+            return res
+        
+    def getNextComponentName(self, product:SceneAgent):
+        if self.current_status is None:
+            return None
+        else:
+            res = {}
+            next_id = self.current_status.next_component
+            index_id = product.get_ID_index(self.current_status.next_component)
+            res[next_id] = product.info.name[index_id]  
+            return res
+
+
+    def inspectAndGenerateInstruction(
+        self, 
+        llm_client, 
+        llm_model, 
+        language: str, 
+        top_view_img: str, 
+        side_view_img: str, 
+        visual_instruction_img: str, 
+        task: TaskAgent, 
+        product: SceneAgent
+    ):
+        """
+        Unified VLM agent function that performs:
+        1. Visual component recognition from workspace images.
+        2. State inference of all assembled components using visual evidence (from the recognized components) and the task dependency graph.
+        3. Next component prediction based on dependencies and current assembly progress.
+        4. Textual instruction generation for the next component aided by the visual instruction manual.
+        """
+
+        system_prompt = f"""
+        You are a Collaborative Robotics Assistant and component recognition agent for the {product.name} {task.name} in the {task.domain} industry domain.
+
+        Your goal is to perform a comprehensive multimodal reasoning process:
+        1. RECOGNIZE: Visually identify which required components are currently visible and assembled in the workspace images (top and side views).
+        2. INFER ASSEMBLED: Determine the complete set of assembled components (including non-visible prerequisite components implied by the task dependency graph).
+        3. PREDICT NEXT: Determine the next component to be assembled based on the task dependency graph and current assembled components.
+        4. GENERATE INSTRUCTION: Create a brief, clear, actionable text instruction in {language} for assembling the next component, referencing relative positions/orientation to direct predecessors using the visual instruction image.
+
+        *** GENERAL RULES ***
+        - All answers must be based ONLY on the provided data and images.
+        - NEVER invent components not present.
+        - DO NOT use external world knowledge.
+        - Avoid False Positives; prioritize High Precision.
+        - The dependency graph specifies, for each component, the list of component IDs that must be assembled BEFORE that component. If a component is assembled, all its prerequisite dependencies are also considered assembled.
+
+        *** OUTPUT FORMAT ***
+        Return ONLY the UnifiedFormat JSON matching the schema.
+        """
+
+        user_prompt = f"""
+        *** INPUTS ***
+        1. Required components list with IDs and descriptive features: {task.getRequiredComponentsDescription(product=product)}. 
+           Component IDs and names are: {list(task.getRequiredComponentsName(product=product).values())}.
+        2. Task dependency graph: {task.current_status.dependencies}.
+        3. Workspace images: Top view (Image 1) and side view (Image 2).
+        4. Visual instruction manual (Image 3): Official technical manual showing the specific insertion point for the next component relative to its neighbors.
+
+        *** TASK STEPS ***
+        1. Identify recognized visible components from the workspace images (refer ONLY their IDs).
+        2. Compute all assembled components (combining visible recognitions with dependency graph closure).
+        3. Determine the next component ID to assemble.
+        4. Generate a brief text instruction (max 10-15 words, in {language}) on how to assemble the next component (refer its name) relative to its predecessors.
+
+        *** OUTPUT ***
+        Provide the result matching the UnifiedFormat structure.
+        """
+
+        response = llm_client.beta.chat.completions.parse(
+            model=llm_model, 
+            messages=[                        
+                {
+                    "role": "system",
+                    "content": system_prompt
+                },
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text", 
+                            "text": user_prompt
+                        },
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:image/png;base64,{top_view_img}",
+                                "detail": "high"
+                            }
+                        },
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:image/png;base64,{side_view_img}",
+                                "detail": "high"
+                            }
+                        },
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:image/png;base64,{visual_instruction_img}",
+                                "detail": "low"
+                            }
+                        }
+                    ],
+                }
+            ],
+            response_format=UnifiedFormat,
+            max_completion_tokens=600,
+            temperature=0,
+            seed=123,
+            top_p=1
+        )
+
+        parsed_output = response.choices[0].message.parsed
+        answer = response.__dict__['choices'][0].__dict__['message'].__dict__['content']
+
+        self.set_status(answer, parsed_output)
 
 class CheckerAgent():
     def __init__(self, current_status:CheckerFormat=None):
@@ -1109,7 +1275,6 @@ class CheckerAgent():
 
 
     def isValidState_gt(self, llm_client, llm_model, language, next_info, preds_info, top_view_img, side_view_img, visual_instruction_img, task:TaskAgent, product:SceneAgent):
-        
         system_prompt = f"""
             You are an expert Industrial Quality Assurance Agent. Your task is to perform a visual inspection at current {product.name} assembly step.            
             You are a PESSIMIST agent, assuming that the current state is not valid (so default variables are False) and MUST prove the opposite by inspection tasks. 

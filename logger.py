@@ -27,12 +27,12 @@ class LOGGER():
         self.t_end = None
 
 
-    def setup_logging(log_file="test.log"):
+    def setup_logging(log_file="test.log", mode="a"):
         formatter = logging.Formatter(
             "%(asctime)s | %(levelname)s | %(name)s | %(levelname)s | %(message)s"
         )
 
-        file_handler = logging.FileHandler(log_file)
+        file_handler = logging.FileHandler(filename=log_file, mode=mode)
         file_handler.setFormatter(formatter)
 
         console_handler = logging.StreamHandler()
