@@ -132,18 +132,38 @@ This is an overview of the directory structure:
 │   ├── lego_duplo_10941
 │   ├── pupgo_racing_car
 │   │   ├── input
-│   │   │   ├── components.jpg
+│   │   │   ├── components.png
 │   │   │   ├── workspace_setup.py
 │   │   │   └── visual_instructions
 │   │   │      ├── result_1.png
-│   │   │      └── task_1.jpg
+│   │   │      └── task_1.png
 |   |   ├── output
 │   │   │   ├── test_1/1
-│   │   │       ├── Assembly_sequence_images
-│   │   │       ├── assembly_data.csv
-│   │   │       └── robot_data.csv
-│   │   └── robot_data.csv
+│   │   │   │   ├── Assembly_sequence_images
+│   │   │   │   ├── test.log
+│   │   │   │   └── robot_data.csv
+│   │   │   ├── CheckerImages
+│   │   │   ├── assembly_data.csv
+│   │   │   ├── checker_eval_data.csv
+│   │   │   ├── eval_data.csv
+│   │   │   └── unified_eval_data.csv
+│   │   └── experiments
+│   │       ├── gt_1.json
+│   │       └── results_1.json
 │   └── robot_kb.json
+├── eval
+│   ├── input
+│   ├── output
+│   ├── accuracy_analysis.py
+│   ├── agent_evaluator.py
+│   ├── checker_data.py
+│   ├── create_results_data.py
+│   ├── evaluate_success_rate.py
+│   ├── evaluate_unified_agent.py
+|   ├── main_eval.py
+│   ├── take_workspace_images.py
+│   ├── test_workspace_poses.py
+│   ├── time_analysis.py
 ├── LICENSE
 ├── README.md
 ├── agents.py
