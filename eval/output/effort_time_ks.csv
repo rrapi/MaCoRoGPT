@@ -1,0 +1,5 @@
+Use Case,Mode,KS Statistic,p-value,Normal (p > 0.05)
+Car,Manual,0.1902,0.2005,True
+Car,Robot-Assisted,0.1535,0.4357,True
+Lego,Manual,0.1387,0.8978,True
+Lego,Robot-Assisted,0.139,0.8964,True

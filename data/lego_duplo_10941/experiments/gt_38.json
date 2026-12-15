@@ -1,0 +1,177 @@
+{
+    "1": {
+        "1": {
+            "recognized_components": [],
+            "next_component": [
+                "6086771"
+            ]
+        },
+        "2": {
+            "recognized_components": [
+                "6086771"
+            ],
+            "next_component": [
+                "6330459",
+                "4610745"
+            ]
+        },
+        "3": {
+            "recognized_components": [
+                "6086771",
+                "6330459"
+            ],
+            "next_component": [
+                "4610745"
+            ]
+        },
+        "4": {
+            "recognized_components": [
+                "6086771",
+                "6330459",
+                "4610745"
+            ],
+            "next_component": null
+        }
+    },
+    "2": {
+        "1": {
+            "recognized_components": [],
+            "next_component": [
+                "6335178"
+            ]
+        },
+        "2": {
+            "recognized_components": [
+                "6335178"
+            ],
+            "next_component": [
+                "6335170"
+            ]
+        },
+        "3": {
+            "recognized_components": [
+                "6335178",
+                "6335170"
+            ],
+            "next_component": [
+                "4648231"
+            ]
+        },
+        "4": {
+            "recognized_components": [
+                "6335178",
+                "6335170",
+                "4648231"
+            ],
+            "next_component": [
+                "4648238"
+            ]
+        },
+        "5": {
+            "recognized_components": [
+                "6335178",
+                "6335170",
+                "4648238"
+            ],
+            "next_component": [
+                "6192849"
+            ]
+        },
+        "6": {
+            "recognized_components": [
+                "6335178",
+                "6335170",
+                "4648238",
+                "6192849"
+            ],
+            "next_component": null
+        }
+    },
+    "3": {
+        "1": {
+            "recognized_components": [],
+            "next_component": [
+                "6086771"
+            ]
+        },
+        "2": {
+            "recognized_components": [
+                "6086771"
+            ],
+            "next_component": [
+                "6056475",
+                "6286272",
+                "6056492"
+            ]
+        },
+        "3": {
+            "recognized_components": [
+                "6086771",
+                "6056475"
+            ],
+            "next_component": [
+                "6286272",
+                "6056492"
+            ]
+        },
+        "4": {
+            "recognized_components": [
+                "6086771",
+                "6056475",
+                "6286272"
+            ],
+            "next_component": [
+                "6056492"
+            ]
+        },
+        "5": {
+            "recognized_components": [
+                "6086771",
+                "6056475",
+                "6286272",
+                "6056492"
+            ],
+            "next_component": [
+                "6330455",
+                "6330456"
+            ]
+        },
+        "6": {
+            "recognized_components": [
+                "6086771",
+                "6056475",
+                "6286272",
+                "6056492",
+                "6330455"
+            ],
+            "next_component": [
+                "6330456"
+            ]
+        },
+        "7": {
+            "recognized_components": [
+                "6086771",
+                "6056475",
+                "6286272",
+                "6056492",
+                "6330455",
+                "6330456"
+            ],
+            "next_component": [
+                "6226661"
+            ]
+        },
+        "8": {
+            "recognized_components": [
+                "6086771",
+                "6056475",
+                "6286272",
+                "6056492",
+                "6330455",
+                "6330456",
+                "6226661"
+            ],
+            "next_component": null
+        }
+    }
+}

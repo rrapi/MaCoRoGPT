@@ -1,0 +1,199 @@
+{
+    "1": {
+        "1": {
+            "recognized_components": [
+                []
+            ],
+            "next_component": "6086771",
+            "instruction": "Place the yellow wheeled chassis on the table, studs facing upward."
+        },
+        "2": {
+            "recognized_components": [
+                [
+                    "6086771"
+                ]
+            ],
+            "next_component": "6330459",
+            "instruction": "Snap the black train engine front onto the yellow wheeled chassis studs."
+        },
+        "3": {
+            "recognized_components": [
+                [
+                    "6086771",
+                    "6330459"
+                ]
+            ],
+            "next_component": "4610745",
+            "instruction": "Attach the red window frame vertically onto the rear studs of chassis."
+        },
+        "4": {
+            "recognized_components": [
+                [
+                    "6330459"
+                ],
+                [
+                    "6086771",
+                    "6330459",
+                    "4610745"
+                ]
+            ],
+            "next_component": null,
+            "instruction": ""
+        }
+    },
+    "2": {
+        "1": {
+            "recognized_components": [
+                []
+            ],
+            "next_component": "6335178",
+            "instruction": "Place the red wheeled chassis on the table with studs facing up."
+        },
+        "2": {
+            "recognized_components": [
+                [
+                    "6335178"
+                ]
+            ],
+            "next_component": "6335170",
+            "instruction": "Place the blue cupcake cup centered on top of the red wheeled chassis."
+        },
+        "3": {
+            "recognized_components": [
+                [
+                    "6335178",
+                    "6335170"
+                ]
+            ],
+            "next_component": "4648231",
+            "instruction": "Place yellow 2x2 brick centered on top of the blue cupcake cup."
+        },
+        "4": {
+            "recognized_components": [
+                [
+                    "6335178",
+                    "6335170",
+                    "4648231"
+                ]
+            ],
+            "next_component": "4648238",
+            "instruction": "Place the yellow and white dome centered on top of the blue cupcake cup."
+        },
+        "5": {
+            "recognized_components": [
+                [
+                    "6335178",
+                    "6335170",
+                    "4648238"
+                ]
+            ],
+            "next_component": "6192849",
+            "instruction": "Insert the balloon stick vertically into the star hole on the dome."
+        },
+        "6": {
+            "recognized_components": [
+                [
+                    "6335178",
+                    "6335170",
+                    "4648238",
+                    "6192849"
+                ]
+            ],
+            "next_component": null,
+            "instruction": ""
+        }
+    },
+    "3": {
+        "1": {
+            "recognized_components": [
+                []
+            ],
+            "next_component": "6086771",
+            "instruction": "Place the yellow wheeled chassis on the table with studs facing up."
+        },
+        "2": {
+            "recognized_components": [
+                [
+                    "6086771"
+                ]
+            ],
+            "next_component": "6056475",
+            "instruction": "Place the blue 2x2 \u201c1\u201d brick centered on the yellow wheeled chassis."
+        },
+        "3": {
+            "recognized_components": [
+                [
+                    "6086771",
+                    "6056475"
+                ]
+            ],
+            "next_component": "6286272",
+            "instruction": "Place coral 2x2 number 2 brick on front-left studs of chassis."
+        },
+        "4": {
+            "recognized_components": [
+                [
+                    "6086771",
+                    "6056475",
+                    "6286272"
+                ]
+            ],
+            "next_component": "6056492",
+            "instruction": "Place lime 2x2 brick with number 3 on chassis, front-right position."
+        },
+        "5": {
+            "recognized_components": [
+                [
+                    "6086771",
+                    "6056475",
+                    "6286272",
+                    "6056492"
+                ]
+            ],
+            "next_component": "6330455",
+            "instruction": "Place yellow 4 brick on chassis, in front of blue 1 brick."
+        },
+        "6": {
+            "recognized_components": [
+                [
+                    "6086771",
+                    "6056475",
+                    "6286272",
+                    "6056492",
+                    "6330455"
+                ]
+            ],
+            "next_component": "6330456",
+            "instruction": "Place the light aqua 5 brick on top, centered over the yellow 4 brick."
+        },
+        "7": {
+            "recognized_components": [
+                [
+                    "6086771",
+                    "6056475",
+                    "6286272",
+                    "6056492",
+                    "6330455",
+                    "6330456"
+                ]
+            ],
+            "next_component": "6226661",
+            "instruction": "Place the white gift box brick centered on top of the blue brick."
+        },
+        "8": {
+            "recognized_components": [
+                [
+                    "6086771",
+                    "6056475",
+                    "6286272",
+                    "6056492",
+                    "6330455",
+                    "6330456",
+                    "6226661"
+                ]
+            ],
+            "next_component": null,
+            "instruction": ""
+        }
+    }
+}

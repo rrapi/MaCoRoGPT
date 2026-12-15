@@ -1,0 +1,319 @@
+2026-02-27 15:32:56,832 | INFO | camera | INFO | device enabled!!
+2026-02-27 15:32:56,858 | INFO | camera | INFO | Camera with id:109122072393 connected.
+2026-02-27 15:32:56,866 | INFO | camera | INFO | device enabled!!
+2026-02-27 15:32:56,907 | INFO | camera | INFO | Camera with id:043322071223 connected.
+2026-02-27 15:32:59,294 | INFO | __main__ | INFO | User ID: 38
+2026-02-27 15:32:59,294 | INFO | __main__ | INFO | Experiment: 1
+2026-02-27 15:32:59,294 | INFO | __main__ | INFO | LLM: gpt-5.1
+2026-02-27 15:32:59,294 | INFO | __main__ | INFO | Date: 27/02/2026
+2026-02-27 15:32:59,294 | INFO | __main__ | INFO | 
+@@ --> Resume table of lego duplo 10941 components <-- @@
+         ID                                Name  Quantity       Color
+0   6330458                 Blue gift box brick         1        blue
+1   6192849       Yellow balloon on white stick         1       white
+2   6330459            Black train engine front         1       black
+3   4648231     Yellow 2x2 brick with star hole         1      yellow
+4   6056492        Lime 2x2 brick with number 3         1       green
+5   6086771              Yellow wheeled chassis         2      yellow
+6   4648238         Yellow and white dome brick         1      yellow
+7   6226661                White gift box brick         1       white
+8   6056475        Blue 2x2 brick with number 1         1        blue
+9   6330455      Yellow 2x2 brick with number 4         1      yellow
+10  6335178                 Red wheeled chassis         1         red
+11  6335170              Blue cupcake cup piece         1        blue
+12  4610745                    Red window frame         1         red
+13  6286272       Coral 2x2 brick with number 2         1       coral
+14  6330456  Light aqua 2x2 brick with number 5         1  light aqua
+
+Component 6330458: Light blue 2x3 Duplo brick printed as a wrapped gift box with ribbon and bow decoration on the sides, featuring small white icons and a flat top with six studs.
+Component 6192849: Tall narrow cylindrical white Duplo element with a rounded yellow balloon-shaped top, resembling a balloon on a stick, smooth sides and no studs on top.
+Component 6330459: Black Duplo train engine front piece with printed gauge details, a smokestack on top, and a coupling connection at the rear, shaped to attach to train bases.
+Component 4648231: Yellow 2x2 Duplo brick with four studs on top and a central star-shaped hole through the middle, allowing attachment of accessories or poles.
+Component 6056492: Lime green 2x2 Duplo brick with four studs on top and a large printed blue number 3 on one side, standard rectangular shape.
+Component 6086771: Long yellow Duplo vehicle base with four red wheels and yellow wheel centers, multiple studs on top for building, and a tow or coupling point at one end.
+Component 4648238: Rounded yellow Duplo dome element with a white top section, smooth curved surface and several studs on the flat underside for attachment.
+Component 6226661: White rectangular Duplo brick printed as a gift box with pink dots, blue ribbon and bow, and a decorative front, with studs on top for building.
+Component 6056475: Medium blue 2x2 Duplo brick with four studs on top and a large printed blue number 1 on one side, standard rectangular form.
+Component 6330455: Bright yellow 2x2 Duplo brick with four studs on top and a large printed white number 4 on one side, standard rectangular form.
+Component 6335178: Red Duplo vehicle base with four yellow wheels, studs on top for building, and a coupling or hook feature at one end.
+Component 6335170: Blue fluted cupcake or muffin cup element with ridged sides, open top, and a circular base featuring studs and anti-studs for connection.
+Component 4610745: Red angular Duplo window or corner frame piece with open sides forming window-like cutouts and connection points at the base.
+Component 6286272: Coral or salmon-colored 2x2 Duplo brick with four studs on top and a large printed red number 2 on one side, standard rectangular form.
+Component 6330456: Light aqua or mint 2x2 Duplo brick with four studs on top and a large printed blue number 5 on one side, standard rectangular form.
+2026-02-27 15:32:59,316 | INFO | __main__ | INFO | 
+@@ --> Current task dependency table for assembly in manufacturing domain <-- @@
+  Components Depends On
+0    6086771         []
+1    6330459  [6086771]
+2    4610745  [6086771]
+
+### Required components: ['6086771', '6330459', '4610745']
+### Possible valid sequence: 6086771 -> 6330459 -> 4610745
+
+2026-02-27 15:33:05,787 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:33:05,807 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: []
+2026-02-27 15:33:07,928 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:33:07,934 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: []
+[-STATE-] Next component: 6086771
+[-STATE-] Instruction: Place the yellow wheeled chassis on the table, studs facing upward.
+
+2026-02-27 15:33:18,318 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771'] (t = 19.0005s)
+2026-02-27 15:33:24,801 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:33:24,805 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771']
+2026-02-27 15:33:26,551 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:33:26,555 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771']
+[-STATE-] Next component: 6330459
+[-STATE-] Instruction: Snap the black train engine front onto the yellow wheeled chassis studs.
+
+2026-02-27 15:33:37,061 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6330459'] (t = 18.7427s)
+2026-02-27 15:33:43,044 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:33:43,048 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6330459']
+2026-02-27 15:33:44,828 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:33:44,832 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771', '6330459']
+[-STATE-] Next component: 4610745
+[-STATE-] Instruction: Attach the red window frame vertically onto the rear studs of chassis.
+
+2026-02-27 15:33:57,621 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6330459', '4610745'] (t = 20.5596s)
+2026-02-27 15:34:03,097 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:03,101 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6330459', '4610745']
+2026-02-27 15:34:03,101 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771', '4610745', '6330459']
+[-STATE-] Next component: None
+[-STATE-] Instruction: 
+
+2026-02-27 15:34:03,139 | INFO | __main__ | INFO | Task 1 for Assembly of lego duplo 10941 finished in 63.8415s.
+2026-02-27 15:34:03,244 | INFO | __main__ | INFO | 
+@@ --> Current task dependency table for assembly in manufacturing domain <-- @@
+  Components Depends On
+0    6335178         []
+1    6335170  [6335178]
+2    4648231  [6335170]
+3    4648238  [4648231]
+4    6192849  [4648238]
+
+### Required components: ['6335178', '6335170', '4648231', '4648238', '6192849']
+### Possible valid sequence: 6335178 -> 6335170 -> 4648231 -> 4648238 -> 6192849
+
+2026-02-27 15:34:08,979 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:08,983 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: []
+2026-02-27 15:34:12,912 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:12,916 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: []
+[-STATE-] Next component: 6335178
+[-STATE-] Instruction: Place the red wheeled chassis on the workspace with studs facing up.
+
+2026-02-27 15:34:21,018 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6335178'] (t = 17.7722s)
+2026-02-27 15:34:26,493 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:26,496 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6335178']
+2026-02-27 15:34:28,906 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:28,908 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6335178']
+[-STATE-] Next component: 6335170
+[-STATE-] Instruction: Place the blue cupcake cup centered on top of the red wheeled chassis.
+
+2026-02-27 15:34:37,331 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6335178', '6335170'] (t = 16.3119s)
+2026-02-27 15:34:43,031 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:43,035 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6335178', '6335170']
+2026-02-27 15:34:45,631 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:45,634 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6335178', '6335170']
+[-STATE-] Next component: 4648231
+[-STATE-] Instruction: Place yellow 2x2 brick centered on top of the blue cupcake cup.
+
+2026-02-27 15:34:53,666 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6335178', '6335170', '4648231'] (t = 16.3348s)
+2026-02-27 15:34:59,483 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:34:59,487 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6335178', '6335170', '4648231']
+2026-02-27 15:35:01,702 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:35:01,705 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['4648231', '6335178', '6335170']
+[-STATE-] Next component: 4648238
+[-STATE-] Instruction: Place the yellow and white dome centered on top of the blue cup.
+
+2026-02-27 15:35:09,834 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6335178', '6335170', '4648231', '4648238'] (t = 16.1676s)
+2026-02-27 15:35:15,550 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:35:15,553 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6335178', '6335170', '4648238']
+2026-02-27 15:35:18,178 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:35:18,182 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6335178', '4648238', '4648231', '6335170']
+[-STATE-] Next component: 6192849
+[-STATE-] Instruction: Insert the white stick of the balloon vertically into the star hole.
+
+2026-02-27 15:35:27,265 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6335178', '6335170', '4648231', '4648238', '6192849'] (t = 17.4315s)
+2026-02-27 15:35:32,813 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:35:32,817 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6335178', '6335170', '4648238']
+2026-02-27 15:35:38,379 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:35:38,383 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6335178', '6335170', '4648238', '6192849']
+2026-02-27 15:35:38,384 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['4648231', '4648238', '6192849', '6335178', '6335170']
+[-STATE-] Next component: None
+[-STATE-] Instruction: 
+
+2026-02-27 15:35:38,429 | INFO | __main__ | INFO | Task 2 for Assembly of lego duplo 10941 finished in 95.2268s.
+2026-02-27 15:35:38,558 | INFO | __main__ | INFO | 
+@@ --> Current task dependency table for assembly in manufacturing domain <-- @@
+  Components                   Depends On
+0    6086771                           []
+1    6056475                    [6086771]
+2    6286272                    [6086771]
+3    6056492                    [6086771]
+4    6330455  [6056475, 6286272, 6056492]
+5    6330456  [6056475, 6286272, 6056492]
+6    6226661           [6330455, 6330456]
+
+### Required components: ['6086771', '6056475', '6286272', '6056492', '6330455', '6330456', '6226661']
+### Possible valid sequence: 6086771 -> 6056475 -> 6286272 -> 6056492 -> 6330455 -> 6330456 -> 6226661
+
+2026-02-27 15:35:44,602 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:35:44,606 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: []
+2026-02-27 15:35:47,238 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:35:47,242 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: []
+[-STATE-] Next component: 6086771
+[-STATE-] Instruction: Place the yellow wheeled chassis on the workspace with studs facing up.
+
+2026-02-27 15:35:55,145 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771'] (t = 16.5854s)
+2026-02-27 15:36:00,855 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:00,859 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771']
+2026-02-27 15:36:03,585 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:03,589 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771']
+[-STATE-] Next component: 6056475
+[-STATE-] Instruction: Place the blue 2x2 “1” brick centered on top of the yellow chassis.
+
+2026-02-27 15:36:10,921 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6056475'] (t = 15.7755s)
+2026-02-27 15:36:16,340 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:16,344 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6056475']
+2026-02-27 15:36:18,882 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:18,887 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6056475', '6086771']
+[-STATE-] Next component: 6286272
+[-STATE-] Instruction: Place the coral 2x2 number 2 brick on front-left studs of chassis.
+
+2026-02-27 15:36:26,322 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6056475', '6286272'] (t = 15.3999s)
+2026-02-27 15:36:31,920 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:31,923 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6056475']
+2026-02-27 15:36:37,618 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:37,621 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6056475', '6286272']
+2026-02-27 15:36:40,490 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:40,493 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771', '6056475', '6286272']
+[-STATE-] Next component: 6056492
+[-STATE-] Instruction: Place the lime 2x2 number 3 brick on the chassis, front-right position.
+
+2026-02-27 15:36:48,121 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6056475', '6286272', '6056492'] (t = 16.1978s)
+2026-02-27 15:36:53,600 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:53,603 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6056475', '6286272', '6056492']
+2026-02-27 15:36:56,084 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:36:56,088 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771', '6056475', '6286272', '6056492']
+[-STATE-] Next component: 6330455
+[-STATE-] Instruction: Place yellow number 4 brick on top of blue number 1 brick.
+
+2026-02-27 15:37:03,937 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6056475', '6286272', '6056492', '6330455'] (t = 15.8155s)
+2026-02-27 15:37:09,928 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:37:09,932 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6056475', '6056492', '6330455']
+2026-02-27 15:37:12,299 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:37:12,303 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771', '6330455', '6056475', '6286272', '6056492']
+[-STATE-] Next component: 6330456
+[-STATE-] Instruction: Place the light aqua 5 brick on top of the yellow 4 brick.
+
+2026-02-27 15:37:19,649 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6056475', '6286272', '6056492', '6330455', '6330456'] (t = 15.7116s)
+2026-02-27 15:37:25,631 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:37:25,634 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6056475', '6286272', '6056492', '6330455', '6330456']
+2026-02-27 15:37:28,079 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:37:28,082 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771', '6330456', '6330455', '6056475', '6286272', '6056492']
+[-STATE-] Next component: 6226661
+[-STATE-] Instruction: Place the white gift box brick centered on top of the light aqua 5 brick.
+
+2026-02-27 15:37:35,912 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['6086771', '6056475', '6286272', '6056492', '6330455', '6330456', '6226661'] (t = 16.263s)
+2026-02-27 15:37:42,593 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-27 15:37:42,597 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['6086771', '6056475', '6286272', '6056492', '6330455', '6330456', '6226661']
+2026-02-27 15:37:42,597 | INFO | __main__ | INFO | 
+[-STATE-] Assembled components: ['6086771', '6330456', '6330455', '6226661', '6056475', '6286272', '6056492']
+[-STATE-] Next component: None
+[-STATE-] Instruction: 
+
+2026-02-27 15:37:42,632 | INFO | __main__ | INFO | Task 3 for Assembly of lego duplo 10941 finished in 124.1159s.
+2026-02-27 15:37:42,725 | INFO | __main__ | INFO | >>> [KB HIT]: Same use case found. Retrieving existing agent data.
+2026-02-27 15:37:42,725 | INFO | __main__ | INFO | 
+[-STATE-] Final instruction: 1. Place the red wagon with the cupcake and candle directly behind the black and yellow engine so their coupling points align.
+
+2. Connect the red wagon with the cupcake and candle to the black and yellow engine.
+
+3. Place the yellow wagon with the colored numbered blocks and white decorated block directly behind the red wagon so their coupling points align.
+
+4. Connect the yellow wagon with the colored numbered blocks and white decorated block to the red wagon.
+2026-02-27 15:37:42,817 | INFO | utils | INFO | Logging stopped. Saving to file...
+2026-02-27 15:37:43,109 | INFO | utils | INFO | Data saved to /home/robot/src/CoRoGPT/data/lego_duplo_10941/output/38/1/robot_data.csv.
+2026-02-27 15:37:43,109 | INFO | utils | INFO | Data saved to /home/robot/src/CoRoGPT/data/lego_duplo_10941/output/assembly_data.csv.
+2026-02-27 15:37:43,109 | INFO | __main__ | INFO | 
+@@ Assembly TIME statistics @@
+-- Scene Agent: 0s
+-- Task Agent: 0s
+-- Checker Agent: 0s
+-- Recognition Agent: 51.25s
+-- Prediction Agent: 37.53s
+-- Robot: 118.19s
+-- Human: 9.94s
+-- HRC: 0s
+-- Total assembly: 283.5232s
+
+@@ Components TIME statistics @@
+-- ID: 6086771 | Checker: 0s | Recognition: 6.03s | Prediction: 4.76s | Robot: 16.22s | Human: 2.01s | HRC: 0s | LLMs: 10.79s | Tot.: 29.02s
+-- ID: 6330459 | Checker: 0s | Recognition: 3.22s | Prediction: 1.75s | Robot: 7.34s | Human: 3.13s | HRC: 0s | LLMs: 4.97s | Tot.: 15.44s
+-- ID: 4610745 | Checker: 0s | Recognition: 2.72s | Prediction: 1.78s | Robot: 7.96s | Human: 4.8s | HRC: 0s | LLMs: 4.5s | Tot.: 17.26s
+-- ID: 6335178 | Checker: 0s | Recognition: 2.46s | Prediction: 3.93s | Robot: 8.02s | Human: 0.0s | HRC: 0s | LLMs: 6.4s | Tot.: 14.42s
+-- ID: 6335170 | Checker: 0s | Recognition: 2.19s | Prediction: 2.41s | Robot: 8.37s | Human: 0.0s | HRC: 0s | LLMs: 4.61s | Tot.: 12.97s
+-- ID: 4648231 | Checker: 0s | Recognition: 2.42s | Prediction: 2.6s | Robot: 7.99s | Human: 0.0s | HRC: 0s | LLMs: 5.02s | Tot.: 13.01s
+-- ID: 4648238 | Checker: 0s | Recognition: 2.54s | Prediction: 2.22s | Robot: 8.08s | Human: 0.0s | HRC: 0s | LLMs: 4.75s | Tot.: 12.83s
+-- ID: 6192849 | Checker: 0s | Recognition: 2.46s | Prediction: 2.63s | Robot: 9.03s | Human: 0.0s | HRC: 0s | LLMs: 5.08s | Tot.: 14.12s
+-- ID: 6056475 | Checker: 0s | Recognition: 2.43s | Prediction: 2.73s | Robot: 7.29s | Human: 0.0s | HRC: 0s | LLMs: 5.16s | Tot.: 12.45s
+-- ID: 6286272 | Checker: 0s | Recognition: 2.14s | Prediction: 2.54s | Robot: 7.36s | Human: 0.0s | HRC: 0s | LLMs: 4.68s | Tot.: 12.04s
+-- ID: 6056492 | Checker: 0s | Recognition: 2.44s | Prediction: 2.87s | Robot: 7.58s | Human: 0.0s | HRC: 0s | LLMs: 5.31s | Tot.: 12.89s
+-- ID: 6330455 | Checker: 0s | Recognition: 2.2s | Prediction: 2.48s | Robot: 7.83s | Human: 0.0s | HRC: 0s | LLMs: 4.69s | Tot.: 12.52s
+-- ID: 6330456 | Checker: 0s | Recognition: 2.73s | Prediction: 2.37s | Robot: 7.31s | Human: 0.0s | HRC: 0s | LLMs: 5.1s | Tot.: 12.41s
+-- ID: 6226661 | Checker: 0s | Recognition: 2.71s | Prediction: 2.45s | Robot: 7.8s | Human: 0.0s | HRC: 0s | LLMs: 5.16s | Tot.: 12.96s
+
+2026-02-27 15:37:43,454 | INFO | camera | INFO | Camera with id:109122072393 disconnected.
+2026-02-27 15:37:43,482 | INFO | camera | INFO | Camera with id:043322071223 disconnected.
+2026-02-27 15:37:44,506 | INFO | robot_controller | INFO | Robot disconnected.

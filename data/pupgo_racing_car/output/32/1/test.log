@@ -1,0 +1,176 @@
+2026-02-20 16:11:04,922 | INFO | camera | INFO | device enabled!!
+2026-02-20 16:11:04,957 | INFO | camera | INFO | Camera with id:109122072393 connected.
+2026-02-20 16:11:04,966 | INFO | camera | INFO | device enabled!!
+2026-02-20 16:11:05,009 | INFO | camera | INFO | Camera with id:043322071223 connected.
+2026-02-20 16:11:14,840 | INFO | __main__ | INFO | User ID: 32
+2026-02-20 16:11:14,840 | INFO | __main__ | INFO | Experiment: 1
+2026-02-20 16:11:14,840 | INFO | __main__ | INFO | LLM: gpt-5.1
+2026-02-20 16:11:14,840 | INFO | __main__ | INFO | Date: 20/02/2026
+2026-02-20 16:11:14,840 | INFO | __main__ | INFO | 
+@@ --> Resume table of pupgo racing car components <-- @@
+  ID             Name  Quantity             Color
+0  1          Chassis         1             black
+1  2            Motor         1  black and yellow
+2  3             Body         1      black / blue
+3  4           Wheels         4      yellow-green
+4  5           Intake         1              gray
+5  6     Front bumper         1              blue
+6  7             Roof         1              blue
+7  8          Spoiler         1              blue
+8  9  Lateral bumpers         2              blue
+
+Component 1: Rectangular black plastic chassis base with molded underbody details, mounting points, and wheel wells; features structural ribs and cutouts along the length.
+Component 2: Compact black motor housing block with detailed molded surface, including gears and vents, and several round yellow caps or accents on the top face.
+Component 3: Car body shell with a black base and blue upper section, decorated with white racing stripes and graphics; smooth aerodynamic contours and window outlines.
+Component 4: Round yellow plastic wheel with a central hub opening and circular spoke-like detailing around the rim; bright solid color and smooth finish.
+Component 5: Silver-gray plastic intake piece with angular base plate and two cylindrical exhaust/intake tubes extending from one side; features molded mechanical details and bolt-like shapes.
+Component 6: Blue plastic front bumper with wide curved profile, raised central grille-like section, and side wing extensions; smooth glossy finish and angular styling lines.
+Component 7: Blue plastic roof piece with integrated side panels and aerodynamic contours; includes molded roof details and subtle graphic patterning on the surface.
+Component 8: Blue plastic rear spoiler assembly with central mounting section and raised wing element; angular aerodynamic design with side fins and smooth glossy finish.
+Component 9: Pair of long blue plastic lateral bumper pieces with straight elongated profile, shallow side contouring, and small ribbed detail near one end; smooth glossy finish.
+2026-02-20 16:11:14,866 | INFO | __main__ | INFO | 
+@@ --> Current task dependency table for assembly in manufacturing domain <-- @@
+  Components Depends On
+0          1         []
+1          2        [1]
+2          3        [2]
+3          4        [1]
+4          5        [3]
+5          6        [3]
+6          7        [3]
+7          8        [3]
+8          9     [1, 3]
+
+### Required components: ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+### Possible valid sequence: 1 -> 2 -> 4 -> 3 -> 5 -> 6 -> 7 -> 8 -> 9
+
+2026-02-20 16:11:20,666 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:11:20,689 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: []
+2026-02-20 16:11:22,909 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:11:22,915 | INFO | __main__ | INFO | [-STATE-] Assembled components: []
+[-STATE-] Next component: 1
+[-STATE-] Instruction: Place the chassis centered underneath the car body, aligning all connection points.
+
+2026-02-20 16:11:36,142 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1'] (t = 21.2731s)
+2026-02-20 16:11:41,821 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:11:41,825 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['1']
+2026-02-20 16:11:44,129 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:11:44,132 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['1']
+[-STATE-] Next component: 2
+[-STATE-] Instruction: Place Motor on chassis center, aligning front studs with chassis front.
+
+2026-02-20 16:12:01,058 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2'] (t = 24.9159s)
+2026-02-20 16:12:06,934 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:12:06,937 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['1', '2']
+2026-02-20 16:12:09,737 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:12:09,740 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['2', '1']
+[-STATE-] Next component: 4
+[-STATE-] Instruction: Attach the four yellow wheels to the chassis corners until they click.
+
+2026-02-20 16:12:51,765 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2', '4'] (t = 50.7067s)
+2026-02-20 16:12:57,580 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:12:57,583 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['1', '2', '4']
+2026-02-20 16:12:59,437 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:12:59,441 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['4', '1', '2']
+[-STATE-] Next component: 3
+[-STATE-] Instruction: Place the Body onto the Chassis, aligning over Motor and Wheels.
+
+2026-02-20 16:13:11,052 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2', '4', '3'] (t = 19.287s)
+2026-02-20 16:13:17,546 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:13:17,549 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['3', '4']
+2026-02-20 16:13:19,604 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:13:19,607 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['4', '1', '3', '2']
+[-STATE-] Next component: 5
+[-STATE-] Instruction: Place Intake on front hood of Body, align studs, press firmly down.
+
+2026-02-20 16:13:41,109 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2', '4', '3', '5'] (t = 30.0568s)
+2026-02-20 16:13:46,417 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:13:46,421 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['3', '4', '5']
+2026-02-20 16:13:48,633 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:13:48,637 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['2', '4', '1', '3', '5']
+[-STATE-] Next component: 6
+[-STATE-] Instruction: Attach front bumper to lower front edge of body, align side contours.
+
+2026-02-20 16:14:11,125 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2', '4', '3', '5', '6'] (t = 30.0158s)
+2026-02-20 16:14:17,075 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:14:17,077 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['2', '3', '4', '5', '6']
+2026-02-20 16:14:19,311 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:14:19,315 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['6', '2', '4', '1', '3', '5']
+[-STATE-] Next component: 7
+[-STATE-] Instruction: Place the roof on top of the body, aligning front and side edges.
+
+2026-02-20 16:14:38,358 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2', '4', '3', '5', '6', '7'] (t = 27.2321s)
+2026-02-20 16:14:44,004 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:14:44,007 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['2', '3', '4', '5', '6', '7']
+2026-02-20 16:14:45,852 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:14:45,855 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['6', '2', '4', '7', '1', '3', '5']
+[-STATE-] Next component: 8
+[-STATE-] Instruction: Attach blue spoiler to rear of roof, align holes, insert two screws.
+
+2026-02-20 16:15:04,926 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2', '4', '3', '5', '6', '7', '8'] (t = 26.5677s)
+2026-02-20 16:15:11,111 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:15:11,114 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['2', '3', '4', '6', '7', '8']
+2026-02-20 16:15:17,356 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:15:17,360 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['2', '3', '4', '5', '6', '7', '8']
+2026-02-20 16:15:19,915 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:15:19,919 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['6', '8', '2', '4', '7', '1', '3', '5']
+[-STATE-] Next component: 9
+[-STATE-] Instruction: Attach lateral bumpers to chassis sides, aligned below doors and wheels.
+
+2026-02-20 16:15:55,062 | INFO | __main__ | INFO | 
+[-STATE-] Brought components: ['1', '2', '4', '3', '5', '6', '7', '8', '9'] (t = 43.9481s)
+2026-02-20 16:16:00,978 | INFO | httpx | INFO | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-20 16:16:00,980 | INFO | __main__ | INFO | 
+[-STATE-] Recognized components: ['2', '3', '4', '5', '6', '7', '8', '9']
+2026-02-20 16:16:00,980 | INFO | __main__ | INFO | [-STATE-] Assembled components: ['6', '8', '2', '4', '7', '1', '9', '3', '5']
+[-STATE-] Next component: None
+[-STATE-] Instruction: 
+
+2026-02-20 16:16:01,069 | INFO | __main__ | INFO | Task 1 for Assembly of pupgo racing car finished in 286.2252s.
+2026-02-20 16:16:02,584 | INFO | utils | INFO | Logging stopped. Saving to file...
+2026-02-20 16:16:02,892 | INFO | utils | INFO | Data saved to /home/robot/src/CoRoGPT/data/pupgo_racing_car/output/32/1/robot_data.csv.
+2026-02-20 16:16:02,893 | INFO | utils | INFO | Data saved to /home/robot/src/CoRoGPT/data/pupgo_racing_car/output/assembly_data.csv.
+2026-02-20 16:16:02,893 | INFO | __main__ | INFO | 
+@@ Assembly TIME statistics @@
+-- Scene Agent: 0s
+-- Task Agent: 0s
+-- Checker Agent: 0s
+-- Recognition Agent: 28.89s
+-- Prediction Agent: 20.11s
+-- Robot: 72.59s
+-- Human: 98.23s
+-- HRC: 29.78s
+-- Total assembly: 287.745s
+
+@@ Components TIME statistics @@
+-- ID: 1 | Checker: 0s | Recognition: 2.54s | Prediction: 2.23s | Robot: 7.57s | Human: 5.62s | HRC: 0s | LLMs: 4.77s | Tot.: 17.95s
+-- ID: 2 | Checker: 0s | Recognition: 2.4s | Prediction: 2.31s | Robot: 7.89s | Human: 9.0s | HRC: 0s | LLMs: 4.71s | Tot.: 21.59s
+-- ID: 4 | Checker: 0s | Recognition: 2.6s | Prediction: 2.8s | Robot: 7.44s | Human: 15.39s | HRC: 19.15s | LLMs: 5.4s | Tot.: 47.38s
+-- ID: 3 | Checker: 0s | Recognition: 2.54s | Prediction: 1.86s | Robot: 7.26s | Human: 4.32s | HRC: 0s | LLMs: 4.4s | Tot.: 15.97s
+-- ID: 5 | Checker: 0s | Recognition: 3.22s | Prediction: 2.06s | Robot: 8.4s | Human: 13.06s | HRC: 0s | LLMs: 5.28s | Tot.: 26.74s
+-- ID: 6 | Checker: 0s | Recognition: 2.04s | Prediction: 2.22s | Robot: 7.02s | Human: 15.43s | HRC: 0s | LLMs: 4.26s | Tot.: 26.71s
+-- ID: 7 | Checker: 0s | Recognition: 2.67s | Prediction: 2.24s | Robot: 8.63s | Human: 10.39s | HRC: 0s | LLMs: 4.91s | Tot.: 23.94s
+-- ID: 8 | Checker: 0s | Recognition: 2.38s | Prediction: 1.85s | Robot: 7.94s | Human: 11.11s | HRC: 0s | LLMs: 4.23s | Tot.: 23.28s
+-- ID: 9 | Checker: 0s | Recognition: 2.97s | Prediction: 2.56s | Robot: 10.44s | Human: 13.92s | HRC: 10.63s | LLMs: 5.53s | Tot.: 40.52s
+
+2026-02-20 16:16:03,546 | INFO | camera | INFO | Camera with id:109122072393 disconnected.
+2026-02-20 16:16:03,611 | INFO | camera | INFO | Camera with id:043322071223 disconnected.
+2026-02-20 16:16:04,707 | INFO | robot_controller | INFO | Robot disconnected.

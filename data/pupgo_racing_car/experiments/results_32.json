@@ -1,0 +1,128 @@
+{
+    "1": {
+        "1": {
+            "recognized_components": [
+                []
+            ],
+            "next_component": "1",
+            "instruction": "Place the chassis centered underneath the car body, aligning all connection points."
+        },
+        "2": {
+            "recognized_components": [
+                [
+                    "1"
+                ]
+            ],
+            "next_component": "2",
+            "instruction": "Place Motor on chassis center, aligning front studs with chassis front."
+        },
+        "3": {
+            "recognized_components": [
+                [
+                    "1",
+                    "2"
+                ]
+            ],
+            "next_component": "4",
+            "instruction": "Attach the four yellow wheels to the chassis corners until they click."
+        },
+        "4": {
+            "recognized_components": [
+                [
+                    "1",
+                    "2",
+                    "4"
+                ]
+            ],
+            "next_component": "3",
+            "instruction": "Place the Body onto the Chassis, aligning over Motor and Wheels."
+        },
+        "5": {
+            "recognized_components": [
+                [
+                    "3",
+                    "4"
+                ]
+            ],
+            "next_component": "5",
+            "instruction": "Place Intake on front hood of Body, align studs, press firmly down."
+        },
+        "6": {
+            "recognized_components": [
+                [
+                    "3",
+                    "4",
+                    "5"
+                ]
+            ],
+            "next_component": "6",
+            "instruction": "Attach front bumper to lower front edge of body, align side contours."
+        },
+        "7": {
+            "recognized_components": [
+                [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                ]
+            ],
+            "next_component": "7",
+            "instruction": "Place the roof on top of the body, aligning front and side edges."
+        },
+        "8": {
+            "recognized_components": [
+                [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7"
+                ]
+            ],
+            "next_component": "8",
+            "instruction": "Attach blue spoiler to rear of roof, align holes, insert two screws."
+        },
+        "9": {
+            "recognized_components": [
+                [
+                    "2",
+                    "3",
+                    "4",
+                    "6",
+                    "7",
+                    "8"
+                ],
+                [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8"
+                ]
+            ],
+            "next_component": "9",
+            "instruction": "Attach lateral bumpers to chassis sides, aligned below doors and wheels."
+        },
+        "10": {
+            "recognized_components": [
+                [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                ]
+            ],
+            "next_component": null,
+            "instruction": ""
+        }
+    }
+}
