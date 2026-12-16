@@ -6,7 +6,7 @@ import argparse
 from utils import *
 from checker_data import checker_gt_car, checker_gt_lego
 from reverse import *
-from agents_lego import *
+from agents import *
 import constants
 import os
 import json

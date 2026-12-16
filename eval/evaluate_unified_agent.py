@@ -7,7 +7,7 @@ from utils import *
 from reverse import *
 from logger import LOGGER
 import logging
-from agents_lego import *
+from agents import *
 import constants
 import os
 import json

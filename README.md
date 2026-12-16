@@ -11,7 +11,7 @@ without requiring any markers or previous training.
 2. *Instruction Agent*, thanks to the visual instructions prompted image, identify which of the all the components are necassary for the current assembly step, extract the component dependencies to perform the task and, if any, generate a possible valid sequence.
 3. *Recognition Agent* leverages two prompted images of the current assembly status (top and side view) to recognize the assembled components.
 4. Once choosen the next component to assemble, the *Generation Agent* leverages the visual instruction image to generate a textual instruction which is displayed to help the human operator.
-5. *Validation Agent* (if activated) leverages two prompted images of the current assembly status (top and side views) and the visual instruction image detect if the component has been assembled correctly.
+5. *Validation Agent* (if activated with `--check_state`) leverages two prompted images of the current assembly status (top and side views) and the visual instruction image detect if the component has been assembled correctly.
 
 At each step is displayed the current assembly status and the assembly images are saved in `Assembly_sequence_images` output folder of the specific test, and at the end the recorded robot data (i.e., trajectory) are saved into `robot_data.csv`.
 
@@ -106,7 +106,7 @@ Below, are listed all the arguments and values that can be passed for the experi
 | **Valid State** | `--check_state` | `check_state` | bool | In case you want to check if assembly step is valid (Validation agent enabled) | True/False | `False` |
 | **Save Log** | `--save_log` | `save_log` | bool | In case you want to save the robot log and assembly step data | True/False | `False` |
 | **Simulation** | `--demo` | `demo` | bool | All robot/vlm outputs are simulated | True/False | `False` |
-| **Extract Features** | `--extract_features` | `extract_features` | bool | Extract component and task features (Component and Task agents enabled) | True/False | `False` |
+| **Extract Features** | `--extract_features` | `extract_features` | bool | Extract component and task features (Component and Task agents enabled) even if already stored into the knowledge base (KB) | True/False | `False` |
 
 1. Example of how to run the main program: 
       ```
@@ -122,9 +122,28 @@ Below, are listed all the arguments and values that can be passed for the experi
 	- Insert test name/number (e.g., test1, 1).
 4. Then, you will be asked to start the URP program from the teach pendant and the experiment begins.
 
-If `--save_log` is enabled, the framework saves the robot log and assembly step data into the `data/<USE_CASE>/output/<ID_operator>/<test_name>` folder.
+If `--save_log` is enabled, the framework saves the robot data, test log and sequence images into the `data/<USE_CASE>/output/<ID_operator>/<test_name>` folder, while the assembly step data are saved into the `data/<USE_CASE>/output/assembly_data.csv` file.
 
-In case of a new assembly task, it saves the components, task and prediction data related to the unseen assembly in the robot knowledge base (`data/robot_kb.json`).
+In case of a new assembly task, it saves the components, task and prediction data related to the unseen assembly in the robot KB (`data/robot_kb.json`).
+
+**EVALUATION**
+
+To evaluate the single agents (also the unified one used for the ablation study), the framework performance (latency and accuracy analysis) and extract statistical data and plots, you can use the code and data present in `eval/`. In `eval/input/` folder there are all the csv files generated during all the experimental tests and used to calculate statistical data. In `eval/output/` folder instead, there are all the generated plots and csv files from the statistical study.
+
+In particular, the following are the listed Python programs in `eval/`:
+
+| Python program | Description |
+| :--- | :--- |
+| `accuracy_analysis.py` | Used to compute the accuracy statistics of the experimental tests |
+| `agent_evaluator.py` | Used to define the `MultiAgentHRCEvaluator` class for the evaluation of the agents |
+| `checker_data.py` | Used to define the ground truth for the *Validation Agent* based on the captured images of wrong/correct assembly steps saved in `data/<USE_CASE>/output/CheckerImages/` folder |
+| `create_results_data.py` | Used to define: 1. structured ground truth based on the captured images during the assembly steps; 2. structured output/result data based on the agents outcome during each assembly step |
+| `evaluate_success_rate.py` | Used to evaluate the success rate over all the experimental tests |
+| `evaluate_unified_agent.py` | Used to evaluate and extract data of the unified agent from the simulation data of the experimental tests |
+| `main_eval.py` | Used to evaluate and extract data of all the agents (except for the unified agent) from the ground truth and response during the experimental tests |
+| `take_workspace_images.py` | Used to capture images of the workspace (correct/wrong assembly steps for the Checker agent) |
+| `test_workspace_poses.py` | Used to test robot movements by reaching different object poses |
+| `time_analysis.py` | Used to compute the latency statistics of the experimental tests |
 
 This is an overview of the directory structure:
 ```

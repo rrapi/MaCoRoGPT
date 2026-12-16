@@ -6,7 +6,7 @@ import networkx as nx
 from typing import Dict, Any
 from utils import *
 from reverse import *
-from agents_lego import *
+from agents import *
 import os
 import json
 import logging
