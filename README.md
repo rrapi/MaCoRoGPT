@@ -31,11 +31,11 @@ In this repository is reported the code necessary to run the system with all the
 The framework has been developed using Python 3.8.10. We run the experiments in a Docker container with Ubuntu 20.04 LTS.
 
 1. Go to your path/to/src folder: 
-     ```
-     cd path/to/src/
-     ```
+      ```
+      cd path/to/src/
+      ```
 2. Clone the MaCoRoGPT repository locally into your path/to/src folder:
-     ```
+      ```
       git clone git@github.com:rrapi/MaCoRoGPT.git
       ```
 3. Clone the robot_container repository locally for Docker containerization (visit this GitHub <a href="https://github.com/rrapi/robot_container/tree/ai4hrc">repo</a>) as we did in our experiments (*):
@@ -53,14 +53,14 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
 1. Go to docker folder (*): 
 	```
 	cd path/to/src/robot_container/docker/
-    ```
+      ```
 2. In the corresponding docker-compose file (`dc_g11_<x11|vnc|nvidia>.yml`), modify properly the `path/to/MaCoRoGPT` in the `volumes` field (*).
 3. Start the container (*):
       ```
       ./run_gazebo11.bash <x11|vnc|nvidia>
       ```
 
-	  In our experiments we run the container in `vnc` mode and connected at `http://localhost:3000/` web browser to visualize the HRI GUI.
+	In our experiments we run the container in `vnc` mode and connected at `http://localhost:3000/` web browser to visualize the HRI GUI.
 4. Open another terminal window and attach to the container (*):
       ```
       docker exec -it simulator bash
@@ -72,13 +72,13 @@ The framework has been developed using Python 3.8.10. We run the experiments in 
       ```
       (password: robot)
 
-    Note: all devices must be connected before this command.
+      Note: all devices must be connected before this command.
 6. And install all required dependencies and libraries:
       ```
       ./installation.sh
       ```
       
-   Note: to make executable a script file run:
+      Note: to make executable a script file run:
       ```
       chmod +x script.sh
       ```
@@ -115,12 +115,11 @@ Below, are listed all the arguments and values that can be passed for the experi
       Example:
       ```
       python main.py --robot_ip="172.xx.x.x" --use_case="pupgo racing car" --top_camera_id="109122072393" --side_camera_id="043322071223" --save_log
-      ```
-   	  
-3. At the beginning to each experiment you must insert some information:
+      ```  
+2. At the beginning to each experiment you must insert some information:
 	- Insert ID of the operator (e.g., 0001, operator1).
 	- Insert test name/number (e.g., test1, 1).
-4. Then, you will be asked to start the URP program from the teach pendant and the experiment begins.
+3. Then, you will be asked to start the URP program from the teach pendant and the experiment begins.
 
 If `--save_log` is enabled, the framework saves the robot data, test log and sequence images into the `data/<USE_CASE>/output/<ID_operator>/<test_name>` folder, while the assembly step data are saved into the `data/<USE_CASE>/output/assembly_data.csv` file.
 
